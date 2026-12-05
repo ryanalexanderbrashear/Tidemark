@@ -102,3 +102,59 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **The docs say:** Look and Feel sets the style and palette, and Alex picked the realistic 8-head body at 72 px in the art passes. Story calls Leith "a fogged man in white" in the runner's reading. Cass is nonbinary (they/them). No other looks.
 - **Suggested default:** The looks in `game/art/art_cast.gd`, each with a comment on what it leans on.
 - **Status:** Default in use, in `game/art/art_cast.gd`
+
+## Q10. What a failed file costs
+
+- **Needed by:** filing on the evidence tablet, for fill-in theories (#31) and the timeline reconstruction (#33)
+- **Question:** When the player files a theory or a timeline stretch that doesn't hold, what does it cost them?
+- **The docs say:** Hub, Open questions: the cost of a failed file is open and is to be decided at M1. The design rule is that wrong paths cost something real (clearance, a life, intel at the end), never progress.
+- **Suggested default:** No cost, behind one named constant, until the M1 playtest decides.
+- **Status:** Open
+
+## Q11. Case 1's fill-in statements
+
+- **Needed by:** fill-in theories from a word bank (#31), and the full tally at the end of the case (#38)
+- **Question:** What are case 1's fill-in statements, what slots does each have, and which words fill them (right and wrong)?
+- **The docs say:** Gameplay and Production, Making deductions feel clever and The evidence tablet: theories are statements whose slots the player fills from a word bank that captures add to. One example: "[Reyka] left the stall at [20:14], [two hours] before [Vale] died".
+- **Suggested default:** One statement per current theory (six), with words taken from the existing clue text.
+- **Status:** Open
+
+## Q12. Case 1's contradictions
+
+- **Needed by:** pressing contradictions on the Statements tab (#32)
+- **Question:** Which statement and capture pairs in case 1 disagree, and what does pressing each one give the player?
+- **The docs say:** Gameplay and Production, Making deductions feel clever and The evidence tablet (Statements tab): contradictions are a board action. One pair: Osk's "around ten" against the market cam at 20:14.
+- **Suggested default:** Two or three pairs; pressing one adds a note to the board, never a fact on its own.
+- **Status:** Open
+
+## Q13. Case 1's timeline reconstruction
+
+- **Needed by:** the Timeline tab (#33)
+- **Question:** What lanes does case 1's reconstruction have, which slots are fixed and which open, which capture gives each event card, and which blocks confirm into which facts?
+- **The docs say:** Gameplay and Production, Making deductions feel clever and The evidence tablet (Timeline tab): one lane per person, event cards of four kinds with trust borders, blocks that confirm into facts. It names 20:14 (cam), "two hours after" (thermal), about 22:15 (heat), Osk's "around ten", and a 22:10 to 22:15 block.
+- **Suggested default:** Lanes for Vale, Reyka and "someone"; three blocks, one per true fact's timing.
+- **Status:** Open
+
+## Q14. Case 1's horror beats in detail
+
+- **Needed by:** case 1's remaining horror beats (#39)
+- **Question:** Where and when does the knock from the sealed tunnel door come, what does the trap drones' footage of him lead to, and which market stall sold Leith's test batch (where the loopers sway)?
+- **The docs say:** Story, Tone: case 1 has four horror beats, including one knock from a sealed tunnel door (atmosphere, not one of the three true-night knocks), the trap drones filming him, and loopers by the stall that sold the test batch. Gameplay and Production, Combat: loopers in case 1 are atmosphere only. Looper looks are Q7.
+- **Suggested default:** The knock on first entering the tunnels; the drones' footage turns up in a later case; loopers sway by one stall on the market floor.
+- **Status:** Open
+
+## Q15. How the rest of case 1's cast looks
+
+- **Needed by:** the code-drawn cast (`ArtCast`) for drawing the rest of case 1's people (#43)
+- **Question:** What do Sato, Captain Ruiz, J. Reyka and D. Marr look like?
+- **The docs say:** Look and Feel sets the style and palette; Story lists the case 1 cast. Q9 covers the detective and the market's people but not these four. Thugs and drones are Q7.
+- **Suggested default:** Looks in `game/art/art_cast.gd`, each with a comment on what it leans on, as Q9 does.
+- **Status:** Open
+
+## Q16. Saving
+
+- **Needed by:** the title screen, pause menu and saving (#47)
+- **Question:** Does the slice save mid-case, when, in how many slots, and what does a save hold?
+- **The docs say:** Nothing yet beyond the pillars. Mind carries across cases ("Play again, symptoms carried over").
+- **Suggested default:** Save on each room change and on closing the tablet, in one slot, holding the case state, the Mind state and the room; Restart case from the menu clears the case and keeps Mind.
+- **Status:** Open
