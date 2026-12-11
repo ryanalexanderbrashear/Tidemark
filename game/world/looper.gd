@@ -17,9 +17,12 @@ extends Hostile
 ## (E, World) ends the loop: for a moment they're themselves and say one line
 ## from their own life, then they sleep. No looper is ever killed.
 ##
-## Placeholder: the looks (cast bodies as flat silhouettes, the rig a lit dot
-## at the temple), the lines, and every number below are for trying out, not
-## canon. DESIGN-TBD: Q7
+## Placeholder: the looks, the lines, and every number below are for trying
+## out, not canon. The looks are flat silhouettes in Q7's colours (Sample case:
+## the Drowned Market, How the hostiles and loopers look): market-goers in worn
+## rain gear, all three kinds the same colour, with the rig a lit dot at the
+## temple. The answer tells the kinds apart by posture alone; until that's
+## drawn (#39), each kind stands on a different cast body. DESIGN-TBD: Q7
 
 const KINDS: Array[String] = ["brawler", "alarm", "grabber"]
 ## How close he has to come to wake one (native px).
@@ -59,7 +62,8 @@ const FLASHES: Array[String] = [
 	"Someone singing in the next room. I know every word. I've never heard it.",
 	"A hospital bed and a hand going cold in mine. Whose?",
 ]
-const TINTS: Dictionary[String, Color] = {"brawler": Color("4a2c38"), "alarm": Color("2e3a4e"), "grabber": Color("3e2f4a")}
+## Worn rain gear, the same for every kind.
+const RAIN_GEAR: Color = Color("3d4238")
 const FIGURES: Dictionary[String, String] = {"brawler": "pell", "alarm": "cass", "grabber": "velvet"}
 
 enum State { ASLEEP, AWAKE, WINDUP, CHARGE, RECOVER, DOWN, SLEEPING }
@@ -91,7 +95,7 @@ func _ready() -> void:
 	_phase = randf() * TAU
 	_scream_in = randf() * SCREAM_EVERY
 	var anims: Array[String] = ["walk", "idle"]
-	_sprite = CastSprite.new(FIGURES[kind], anims, TINTS[kind])
+	_sprite = CastSprite.new(FIGURES[kind], anims, RAIN_GEAR)
 	# Behind the rig's light and the scream, which this node draws.
 	_sprite.show_behind_parent = true
 	add_child(_sprite)

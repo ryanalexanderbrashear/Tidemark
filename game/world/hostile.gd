@@ -3,8 +3,13 @@ extends Node2D
 ## An enemy, in native pixels. Thugs walk at the detective on the floor;
 ## drones float, drift toward him and fire slow bolts. Contact hurts.
 ##
-## Placeholder looks: thugs are flat red silhouettes on the cast's body,
-## drones a small pixel hull with a magenta eye. DESIGN-TBD: Q7
+## Placeholder looks, in the colours Q7's answer gives them (Sample case:
+## the Drowned Market, How the hostiles and loopers look) until #43 draws
+## them. No hostile is red: blood red is kept for blood. Thugs are flat
+## silhouettes on the cast's body: the Cold Storage gang in freezer-jacket
+## blue with an amber headlamp, Reyka's security (in his apartment) in matte
+## charcoal. Drones are a small clinical-white shell with one dark lens, the
+## camera that films him. DESIGN-TBD: Q7
 
 const P = preload("res://game/art/art_palette.gd")
 ## A little under his walking pace, so he can always walk away from one.
@@ -14,7 +19,17 @@ const DRONE_SPEED: float = 46.0
 const DRONE_FIRE_EVERY: float = 2.2
 const DRONE_SHOT_SPEED: float = 150.0
 const DRONE_BOB: float = 26.0
-const THUG_TINT: Color = Color("5a1a24")
+## The Cold Storage gang's insulated freezer jackets.
+const GANG_TINT: Color = Color("34495a")
+## Reyka's security: his firm's guards in matte charcoal armor.
+const SECURITY_TINT: Color = Color("2b2e33")
+## Where thugs are Reyka's security rather than the gang.
+const SECURITY_ROOM: String = "apt"
+## The gang's sodium-amber headlamps, which show in the fog before they do.
+const HEADLAMP: Color = P.AMBER
+## Leith's trap drones: clinical white, one lens.
+const DRONE_SHELL: Color = Color("dfe5ea")
+const DRONE_LENS: Color = P.INK
 
 var kind: String = "thug"
 var room: String = ""
@@ -46,9 +61,17 @@ func _ready() -> void:
 	_fire_in = 1.0 + randf()
 	if kind == "thug":
 		var anims: Array[String] = ["walk", "idle"]
-		_sprite = CastSprite.new("fixer", anims, THUG_TINT)
+		_sprite = CastSprite.new("fixer", anims, tint_for(room))
 		_sprite.position = Vector2(-floorf(_sprite.frame_size.x * 0.5), -_sprite.frame_size.y + 2)
+		# Behind the headlamp, which this node draws.
+		_sprite.show_behind_parent = true
 		add_child(_sprite)
+
+
+## The thug silhouette's colour in `in_room`: Reyka's security in his
+## apartment, the Cold Storage gang everywhere else.
+static func tint_for(in_room: String) -> Color:
+	return SECURITY_TINT if in_room == SECURITY_ROOM else GANG_TINT
 
 
 func _exit_tree() -> void:
@@ -90,6 +113,7 @@ func _physics_process(delta: float) -> void:
 			_sprite.play_at("idle", _phase)
 		_sprite.flip_h = _facing < 0.0
 		_sprite.modulate = Color(3, 3, 3) if _flash > 0.0 else Color.WHITE
+		queue_redraw()
 	else:
 		_phase += delta * 2.0
 		position.x += signf(dx) * DRONE_SPEED * delta
@@ -106,10 +130,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if kind != "drone":
+	if kind == "thug":
+		if room != SECURITY_ROOM:
+			# The headlamp on his brow, and its light thrown ahead into the fog.
+			var lamp: Vector2 = Vector2(_facing * 3.0 - 1.0, -66)
+			draw_colored_polygon(PackedVector2Array([lamp + Vector2(1, 1), lamp + Vector2(_facing * 34.0 + 1.0, -6), lamp + Vector2(_facing * 34.0 + 1.0, 8)]), Color(HEADLAMP, 0.12))
+			draw_rect(Rect2(lamp, Vector2(2, 2)), HEADLAMP)
 		return
-	var hull: Color = Color.WHITE if _flash > 0.0 else P.STEEL
-	draw_rect(Rect2(-8, -4, 16, 8), hull)
-	draw_rect(Rect2(-8, -4, 16, 1), P.RAIN)
+	# A hit shows as the shell going dark for a moment, since it's already white.
+	var shell: Color = P.STEEL if _flash > 0.0 else DRONE_SHELL
+	draw_rect(Rect2(-8, -4, 16, 8), shell)
+	draw_rect(Rect2(-8, -4, 16, 1), Color.WHITE)
+	draw_rect(Rect2(-8, 3, 16, 1), P.FOG)
 	draw_rect(Rect2(-11, -7, 22, 1), Color(P.RAIN, 0.6))
-	draw_rect(Rect2(-2, -1, 4, 3), P.MAGENTA)
+	draw_rect(Rect2(-2, -1, 4, 3), DRONE_LENS)
+	draw_rect(Rect2(-1, -1, 1, 1), P.GLINT)
