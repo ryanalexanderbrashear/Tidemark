@@ -109,7 +109,7 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** When the player files a theory or a timeline stretch that doesn't hold, what does it cost them?
 - **The docs say:** Hub, Open questions: the cost of a failed file is open and is to be decided at M1. The design rule is that wrong paths cost something real (clearance, a life, intel at the end), never progress.
 - **Suggested default:** No cost, behind one named constant, until the M1 playtest decides.
-- **Status:** Open
+- **Status:** Answered (Hub, Open questions, and Gameplay and Production, Case board, 2026-12-11): a failed file costs nothing until the M1 playtest decides.
 
 ## Q11. Case 1's fill-in statements
 
@@ -117,7 +117,7 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** What are case 1's fill-in statements, what slots does each have, and which words fill them (right and wrong)?
 - **The docs say:** Gameplay and Production, Making deductions feel clever and The evidence tablet: theories are statements whose slots the player fills from a word bank that captures add to. One example: "[Reyka] left the stall at [20:14], [two hours] before [Vale] died".
 - **Suggested default:** One statement per current theory (six), with words taken from the existing clue text.
-- **Status:** Open
+- **Status:** Answered (Sample case: the Drowned Market, The board for this case, Fill-in statements, 2026-12-11): five statements, with the right and wrong words for each slot and where each word comes from.
 
 ## Q12. Case 1's contradictions
 
@@ -125,7 +125,7 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** Which statement and capture pairs in case 1 disagree, and what does pressing each one give the player?
 - **The docs say:** Gameplay and Production, Making deductions feel clever and The evidence tablet (Statements tab): contradictions are a board action. One pair: Osk's "around ten" against the market cam at 20:14.
 - **Suggested default:** Two or three pairs; pressing one adds a note to the board, never a fact on its own.
-- **Status:** Open
+- **Status:** Answered (Sample case: the Drowned Market, The board for this case, Contradictions, 2026-12-11): two pairs, Osk against the market cam and the fixer against the D. Marr tag; pressing one adds a note, never a fact.
 
 ## Q13. Case 1's timeline reconstruction
 
@@ -133,7 +133,7 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** What lanes does case 1's reconstruction have, which slots are fixed and which open, which capture gives each event card, and which blocks confirm into which facts?
 - **The docs say:** Gameplay and Production, Making deductions feel clever and The evidence tablet (Timeline tab): one lane per person, event cards of four kinds with trust borders, blocks that confirm into facts. It names 20:14 (cam), "two hours after" (thermal), about 22:15 (heat), Osk's "around ten", and a 22:10 to 22:15 block.
 - **Suggested default:** Lanes for Vale, Reyka and "someone"; three blocks, one per true fact's timing.
-- **Status:** Open
+- **Status:** Answered (Sample case: the Drowned Market, The board for this case, Timeline reconstruction, 2026-12-11): lanes for Vale, Reyka and Someone, and two blocks (Reyka's visit, the visitor); the catalog fact has no block.
 
 ## Q14. Case 1's horror beats in detail
 
@@ -141,7 +141,7 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** Where and when does the knock from the sealed tunnel door come, what does the trap drones' footage of him lead to, and which market stall sold Leith's test batch (where the loopers sway)?
 - **The docs say:** Story, Tone: case 1 has four horror beats, including one knock from a sealed tunnel door (atmosphere, not one of the three true-night knocks), the trap drones filming him, and loopers by the stall that sold the test batch. Gameplay and Production, Combat: loopers in case 1 are atmosphere only. Looper looks are Q7.
 - **Suggested default:** The knock on first entering the tunnels; the drones' footage turns up in a later case; loopers sway by one stall on the market floor.
-- **Status:** Open
+- **Status:** Answered (Sample case: the Drowned Market, Horror beats, 2026-12-11): the knock at the flood-tunnel entrance on first arrival, the drones' footage returning in case 2's vault, and the loopers by Fragment.
 
 ## Q15. How the rest of case 1's cast looks
 
@@ -149,7 +149,7 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** What do Sato, Captain Ruiz, J. Reyka and D. Marr look like?
 - **The docs say:** Look and Feel sets the style and palette; Story lists the case 1 cast. Q9 covers the detective and the market's people but not these four. Thugs and drones are Q7.
 - **Suggested default:** Looks in `game/art/art_cast.gd`, each with a comment on what it leans on, as Q9 does.
-- **Status:** Open
+- **Status:** Answered (Story, Case 1 cast, 2026-12-11): a look for each of the four; D. Marr is seen only as hands wearing an ID band, and Ruiz mostly as a call portrait.
 
 ## Q16. Saving
 
@@ -157,4 +157,4 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** Does the slice save mid-case, when, in how many slots, and what does a save hold?
 - **The docs say:** Nothing yet beyond the pillars. Mind carries across cases ("Play again, symptoms carried over").
 - **Suggested default:** Save on each room change and on closing the tablet, in one slot, holding the case state, the Mind state and the room; Restart case from the menu clears the case and keeps Mind.
-- **Status:** Open
+- **Status:** Answered (Gameplay and Production, Case board, 2026-12-11): one autosave slot, saved on each room change, when the tablet closes and right after every file; Restart case keeps the Mind state.
