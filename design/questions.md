@@ -85,7 +85,7 @@ The suggested defaults are the code side's guesses, not canon. Each one is a sug
 - **Question:** What do case 1's gang, the trap drones and the loopers look like?
 - **The docs say:** Sample case: the Drowned Market: a gang renting freezer space in Cold Storage, and trap drones at the dead drop. Gameplay and Production, Combat: loopers come in three kinds (brawler, alarm, grabber). No looks.
 - **Suggested default:** Thugs and loopers as flat silhouettes on the cast's body (thugs red), drones as small pixel hulls.
-- **Status:** Default in use, in `game/world/hostile.gd` and `game/world/looper.gd`
+- **Status:** Answered (Sample case: the Drowned Market, Where combat happens, How the hostiles and loopers look, 2026-12-11): no hostile is drawn red. The Cold Storage gang wear freezer jackets with amber headlamps, Reyka's security matte charcoal armor, and the trap drones are small white shells with one lens. Loopers are market-goers with a glowing temple rig, and the three kinds differ only in posture. The stand-ins in `game/world/hostile.gd` and `game/world/looper.gd` stay until the code follows (#43, #39).
 
 ## Q8. The evidence tablet's names
 
